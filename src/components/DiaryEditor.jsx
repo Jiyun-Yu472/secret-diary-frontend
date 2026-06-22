@@ -1,22 +1,11 @@
 import React from "react";
 import { CalendarDays, Eye, EyeOff, LockKeyhole, LockKeyholeOpen, PenLine, Smile } from "lucide-react";
 import { moods } from "../data/diaryData.js";
-import {
-  BlockDiaryEditor,
-  getBlocksText,
-  getMediaFromBlocks,
-  normalizeDiaryBlocks
-} from "./editor/BlockDiaryEditor.jsx";
+import { getEditorHtmlFromEntry, TiptapDiaryEditor } from "./editor/TiptapDiaryEditor.jsx";
 
 export function DiaryEditor({ entry, onChangeEntry, onTogglePrivacy }) {
-  const blocks = normalizeDiaryBlocks(entry);
-
-  function handleBlocksChange(nextBlocks) {
-    onChangeEntry({
-      blocks: nextBlocks,
-      content: getBlocksText(nextBlocks),
-      media: getMediaFromBlocks(nextBlocks)
-    });
+  function handleEditorChange(nextContent) {
+    onChangeEntry(nextContent);
   }
 
   return (
@@ -65,10 +54,10 @@ export function DiaryEditor({ entry, onChangeEntry, onTogglePrivacy }) {
           <PenLine size={18} />
           일기 내용
         </span>
-        <BlockDiaryEditor
-          blocks={blocks}
-          onChange={handleBlocksChange}
-          placeholder="오늘 마음속에 남은 일을 자유롭게 적어보세요."
+        <TiptapDiaryEditor
+          key={entry.id}
+          initialContent={getEditorHtmlFromEntry(entry)}
+          onChange={handleEditorChange}
         />
       </section>
     </main>
