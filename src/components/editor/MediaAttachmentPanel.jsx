@@ -42,7 +42,7 @@ export function MediaAttachmentPanel({ media, onInsertMedia, onRemoveMedia }) {
       </div>
 
       {media.length > 0 && (
-        <div className="media-strip" aria-label="삽입된 미디어 목록">
+        <div className="media-strip" aria-label="삽입한 미디어 목록">
           {media.map((item) => (
             <figure className="media-chip" key={item.id}>
               <img src={item.src} alt={item.name} />

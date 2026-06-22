@@ -1,0 +1,135 @@
+.main-page {
+  display: grid;
+  gap: 18px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.main-heading {
+  align-items: end;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 26px 0 8px;
+}
+
+.main-heading p {
+  color: var(--teal-dark);
+  font-size: 0.88rem;
+  font-weight: 850;
+  margin: 0 0 8px;
+}
+
+.main-heading h1 {
+  color: var(--ink);
+  font-size: 2rem;
+  line-height: 1.18;
+  margin: 0;
+}
+
+.public-diary-list {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.public-diary-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 5px minmax(0, 1fr);
+  min-height: 270px;
+  overflow: hidden;
+}
+
+.public-diary-content {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+}
+
+.public-diary-top,
+.public-diary-meta {
+  align-items: center;
+  display: flex;
+}
+
+.public-diary-top {
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.public-diary-top div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.public-diary-top strong {
+  font-size: 0.95rem;
+}
+
+.public-diary-top span,
+.public-diary-meta,
+.empty-state p {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.public-diary-card h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.public-diary-cover {
+  aspect-ratio: 16 / 9;
+  background: #edf2f1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.public-diary-cover img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.public-diary-card p {
+  color: #4d5d70;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.public-diary-meta {
+  gap: 12px;
+  flex-wrap: wrap;
+  font-weight: 750;
+}
+
+.public-diary-meta span {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.empty-state {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 28px;
+  text-align: center;
+}
+
+.empty-state h2 {
+  margin: 0 0 8px;
+}
+
+.empty-state p {
+  margin: 0;
+}

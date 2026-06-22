@@ -190,7 +190,7 @@ export function BlockDiaryEditor({ blocks, onChange, placeholder }) {
                 onFocus={(event) => rememberCursor(block.id, event)}
                 onSelect={(event) => rememberCursor(block.id, event)}
                 aria-label={`일기 문단 ${index + 1}`}
-                placeholder={index === 0 ? placeholder : "이어서 적어보세요."}
+                placeholder={index === 0 ? placeholder : "이어 적어보세요."}
               />
               <button
                 className="inline-insert-button"

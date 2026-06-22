@@ -1,0 +1,65 @@
+.topbar {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 48px minmax(140px, 1fr) minmax(220px, 420px) auto;
+  gap: 12px;
+  max-width: 1440px;
+  margin: 0 auto 18px;
+}
+
+.topbar-main {
+  grid-template-columns: 48px minmax(220px, 1fr) auto;
+}
+
+.brand-mark {
+  align-items: center;
+  background: #1f6264;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.brand-copy span {
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.brand-copy strong {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.search-field {
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(38, 51, 77, 0.07);
+  color: var(--muted);
+  display: flex;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+}
+
+.search-field input {
+  border: 0;
+  color: var(--ink);
+  min-width: 0;
+  outline: 0;
+  width: 100%;
+}

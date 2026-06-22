@@ -2,10 +2,14 @@ import React, { useEffect, useState } from "react";
 import { LockKeyhole, LockKeyholeOpen, Smile, Tag, X } from "lucide-react";
 
 function parseTags(value) {
-  return Array.from(new Set(value
-    .split(",")
-    .map((tag) => tag.trim())
-    .filter(Boolean)));
+  return Array.from(
+    new Set(
+      value
+        .split(",")
+        .map((tag) => tag.trim())
+        .filter(Boolean)
+    )
+  );
 }
 
 export function DetailsPanel({ entry, openCount, privateCount, onChangeEntry }) {
@@ -14,7 +18,7 @@ export function DetailsPanel({ entry, openCount, privateCount, onChangeEntry }) 
 
   useEffect(() => {
     setTagText((entry.tags ?? []).join(", "));
-  }, [entry.id]);
+  }, [entry.id, entry.tags]);
 
   function handleTagTextChange(value) {
     setTagText(value);
@@ -96,7 +100,7 @@ export function DetailsPanel({ entry, openCount, privateCount, onChangeEntry }) 
         </div>
         <div>
           <h2>오늘의 기분</h2>
-          <strong>{entry.mood || "아직 입력되지 않음"}</strong>
+          <strong>{entry.mood || "아직 입력하지 않음"}</strong>
           <p>이 일기는 {entry.content.length || 0}자로 저장되어 있습니다.</p>
         </div>
       </div>

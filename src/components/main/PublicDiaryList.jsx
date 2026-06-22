@@ -1,6 +1,6 @@
 import React from "react";
 import { CalendarDays, Tag } from "lucide-react";
-import { formatDate } from "../../data/diaryData.js";
+import { formatDate } from "../../utils/date.js";
 
 export function PublicDiaryList({ entries }) {
   if (entries.length === 0) {

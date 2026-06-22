@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, X } from "lucide-react";
-import { formatDate } from "../../data/diaryData.js";
+import { formatDate } from "../../utils/date.js";
 
 const weekDays = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -77,7 +77,12 @@ export function DiaryDateFilter({ entries, selectedDate, onDateChange }) {
   return (
     <section className={`calendar-filter ${open ? "open" : ""}`} aria-label="일기 작성일 캘린더">
       <div className="calendar-trigger">
-        <button className="calendar-trigger-main" type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open}>
+        <button
+          className="calendar-trigger-main"
+          type="button"
+          onClick={() => setOpen((current) => !current)}
+          aria-expanded={open}
+        >
           <CalendarDays size={17} />
           <span>{selectedLabel}</span>
           <ChevronDown size={16} className="calendar-trigger-icon" />
@@ -136,7 +141,7 @@ export function DiaryDateFilter({ entries, selectedDate, onDateChange }) {
           </div>
 
           <div className="calendar-summary">
-            <span>{selectedDate ? `${formatDate(selectedDate)} 선택됨` : "점이 있는 날짜에 일기가 있어요."}</span>
+            <span>{selectedDate ? `${formatDate(selectedDate)} 선택됨` : "점이 있는 날짜에 일기가 있어요"}</span>
           </div>
         </div>
       )}

@@ -1,0 +1,534 @@
+.workspace {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) minmax(260px, 320px);
+  height: calc(100vh - 110px);
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 0;
+}
+
+.sidebar,
+.editor-panel,
+.details-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.sidebar {
+  align-self: stretch;
+  display: grid;
+  gap: 16px;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.filter-tabs,
+.privacy-toggle {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.filter-tabs {
+  background: #edf2f1;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.filter-tabs button,
+.privacy-toggle button {
+  align-items: center;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  display: inline-flex;
+  font-size: 0.84rem;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 34px;
+}
+
+.filter-tabs button {
+  background: transparent;
+}
+
+.filter-tabs button.active {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgba(38, 51, 77, 0.08);
+}
+
+.entry-list {
+  align-content: start;
+  display: grid;
+  gap: 10px;
+  grid-auto-rows: 112px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0;
+  scrollbar-width: none;
+}
+
+.entry-list::-webkit-scrollbar,
+.calendar-grid::-webkit-scrollbar,
+.tiptap-surface::-webkit-scrollbar,
+.block-list::-webkit-scrollbar,
+.content-preview-body::-webkit-scrollbar {
+  display: none;
+}
+
+.entry-empty {
+  background: #ffffff;
+  border: 1px dashed #cdd8d5;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  text-align: center;
+}
+
+.entry-empty strong {
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.entry-empty span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.entry-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 5px minmax(0, 1fr);
+  height: 112px;
+  min-height: 112px;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+}
+
+.entry-card.selected {
+  border-color: rgba(22, 125, 127, 0.6);
+  box-shadow: 0 12px 28px rgba(22, 125, 127, 0.13);
+}
+
+.entry-accent {
+  display: block;
+}
+
+.entry-accent.mint {
+  background: var(--mint);
+}
+
+.entry-accent.coral {
+  background: var(--coral);
+}
+
+.entry-accent.blue {
+  background: var(--blue);
+}
+
+.entry-accent.violet {
+  background: var(--violet);
+}
+
+.entry-main {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 13px;
+}
+
+.entry-title-row,
+.entry-meta,
+.writing-area > span {
+  align-items: center;
+  display: flex;
+}
+
+.entry-title-row {
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.entry-title-row strong,
+.entry-excerpt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.entry-title-row strong {
+  font-size: 0.94rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.entry-title-row svg {
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.entry-excerpt {
+  color: #596679;
+  display: -webkit-box;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.entry-meta {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+  gap: 6px;
+}
+
+.calendar-filter {
+  display: grid;
+  gap: 10px;
+}
+
+.calendar-trigger {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 42px;
+  overflow: hidden;
+}
+
+.calendar-trigger-main {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  display: grid;
+  gap: 8px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 42px;
+  padding: 0 10px 0 12px;
+  text-align: left;
+}
+
+.calendar-trigger-main span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-trigger-icon {
+  color: var(--muted);
+  transition: transform 160ms ease;
+}
+
+.calendar-filter.open .calendar-trigger-icon {
+  transform: rotate(180deg);
+}
+
+.calendar-clear {
+  align-items: center;
+  align-self: stretch;
+  background: #f8faf9;
+  border: 0;
+  border-left: 1px solid var(--line);
+  color: #97483d;
+  display: inline-flex;
+  justify-content: center;
+  width: 36px;
+}
+
+.calendar-body {
+  background: #f8faf9;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.calendar-header {
+  align-items: center;
+  display: grid;
+  gap: 4px;
+  grid-template-columns: 28px 28px minmax(0, 1fr) 28px 28px;
+}
+
+.calendar-header strong {
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.calendar-header button,
+.calendar-summary button {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  display: inline-flex;
+  justify-content: center;
+  min-height: 28px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekdays span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 850;
+  text-align: center;
+}
+
+.calendar-grid {
+  gap: 4px;
+}
+
+.calendar-day {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  display: grid;
+  font-size: 0.78rem;
+  font-weight: 800;
+  height: 30px;
+  justify-items: center;
+  line-height: 1;
+  padding: 2px 0;
+  position: relative;
+}
+
+.calendar-day:disabled {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+.calendar-day.has-entry {
+  color: var(--ink);
+}
+
+.calendar-day.has-entry::after {
+  background: var(--teal);
+  border-radius: 999px;
+  bottom: 4px;
+  content: "";
+  height: 4px;
+  position: absolute;
+  width: 4px;
+}
+
+.calendar-day.selected {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+.calendar-day.selected::after {
+  background: #ffffff;
+}
+
+.calendar-day i {
+  background: #ffe7df;
+  border-radius: 999px;
+  color: #97483d;
+  font-size: 0.62rem;
+  font-style: normal;
+  line-height: 1;
+  min-width: 14px;
+  padding: 2px 3px;
+  position: absolute;
+  right: -3px;
+  top: -4px;
+}
+
+.calendar-summary {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.calendar-summary span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.details-panel {
+  align-self: start;
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.stat-row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat-row div {
+  background: #f8faf9;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 5px;
+  min-height: 80px;
+  padding: 14px;
+}
+
+.stat-row span,
+.reflection-box p {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.stat-row strong {
+  font-size: 1.7rem;
+}
+
+.access-box,
+.tag-box,
+.reflection-box {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.access-box h2,
+.tag-box h2,
+.reflection-box h2 {
+  font-size: 0.96rem;
+  margin: 0 0 12px;
+}
+
+.privacy-toggle {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.privacy-toggle button {
+  background: #f4f7f6;
+  border: 1px solid var(--line);
+  gap: 7px;
+}
+
+.privacy-toggle button.active {
+  background: #e8f3ef;
+  border-color: rgba(22, 125, 127, 0.4);
+  color: var(--teal-dark);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-list span {
+  align-items: center;
+  background: #f4f7fb;
+  border: 1px solid #dce4ef;
+  border-radius: 999px;
+  color: #44607c;
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 800;
+  gap: 5px;
+  padding: 7px 10px;
+}
+
+.tag-edit-field {
+  align-items: center;
+  background: #f8faf9;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  display: grid;
+  gap: 8px;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 42px;
+  padding: 0 10px;
+}
+
+.tag-edit-field input {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  min-width: 0;
+  outline: 0;
+  width: 100%;
+}
+
+.tag-preview {
+  margin-top: 10px;
+}
+
+.tag-preview span button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #718199;
+  display: inline-flex;
+  justify-content: center;
+  margin: 0 -4px 0 0;
+  padding: 0;
+}
+
+.tag-preview .tag-placeholder {
+  background: #f8faf9;
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.reflection-box {
+  align-items: start;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.mood-icon {
+  align-items: center;
+  background: #fff0e8;
+  border: 1px solid #ffd4c4;
+  border-radius: 999px;
+  color: var(--coral);
+  display: inline-flex;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.reflection-box strong {
+  color: var(--ink);
+  display: block;
+  font-size: 1rem;
+  margin: -6px 0 7px;
+}
+
+.reflection-box p {
+  line-height: 1.5;
+  margin: 0;
+}

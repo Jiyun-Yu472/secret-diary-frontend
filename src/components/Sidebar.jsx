@@ -1,6 +1,6 @@
 import React from "react";
 import { CalendarDays, Eye, EyeOff } from "lucide-react";
-import { formatDate } from "../data/diaryData.js";
+import { formatDate } from "../utils/date.js";
 import { DiaryDateFilter } from "./sidebar/DiaryDateFilter.jsx";
 
 export function Sidebar({
@@ -35,7 +35,7 @@ export function Sidebar({
         {entries.length === 0 ? (
           <div className="entry-empty">
             <strong>일기를 찾을 수 없어요</strong>
-            <span>검색어나 날짜 필터를 다시 확인해보세요.</span>
+            <span>검색어와 날짜 필터를 다시 확인해보세요.</span>
           </div>
         ) : (
           entries.map((entry) => (

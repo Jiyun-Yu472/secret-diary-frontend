@@ -1,16 +1,29 @@
-import React from "react";
-import { DiaryHeader } from "../components/DiaryHeader.jsx";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { MainPageHeader } from "../components/header/MainPageHeader.jsx";
 import { PublicDiaryList } from "../components/main/PublicDiaryList.jsx";
+import { ROUTES } from "../constants/routes.js";
+import { useDiary } from "../context/DiaryContext.jsx";
+import { usePublicEntries } from "../hooks/usePublicEntries.js";
 
-export function MainPage({ entries, query, onQueryChange, onCreateEntry, onNavigateHome, onNavigateWrite }) {
+export function MainPage() {
+  const navigate = useNavigate();
+  const { entries, createEntry } = useDiary();
+  const [query, setQuery] = useState("");
+  const publicEntries = usePublicEntries(entries, query);
+
+  function handleCreateEntry() {
+    const nextEntry = createEntry();
+    navigate(ROUTES.write, { state: { selectedId: nextEntry.id } });
+  }
+
   return (
     <div className="app-shell">
-      <DiaryHeader
+      <MainPageHeader
         query={query}
-        onQueryChange={onQueryChange}
-        onCreateEntry={onCreateEntry}
-        onNavigateHome={onNavigateHome}
-        searchPlaceholder="공개 일기 검색"
+        onQueryChange={setQuery}
+        onCreateEntry={handleCreateEntry}
+        onNavigateHome={() => navigate(ROUTES.main)}
       />
 
       <main className="main-page">
@@ -19,12 +32,12 @@ export function MainPage({ entries, query, onQueryChange, onCreateEntry, onNavig
             <p>공개 일기 모아보기</p>
             <h1>다른 사람들의 공개 일기를 둘러보세요</h1>
           </div>
-          <button className="secondary-button" type="button" onClick={onNavigateWrite}>
+          <button className="secondary-button" type="button" onClick={() => navigate(ROUTES.write)}>
             내 일기장으로 이동
           </button>
         </section>
 
-        <PublicDiaryList entries={entries} />
+        <PublicDiaryList entries={publicEntries} />
       </main>
     </div>
   );

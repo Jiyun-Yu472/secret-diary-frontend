@@ -1,7 +1,8 @@
 import React from "react";
 import { CalendarDays, Eye, EyeOff, LockKeyhole, LockKeyholeOpen, PenLine, Smile } from "lucide-react";
-import { moods } from "../data/diaryData.js";
-import { getEditorHtmlFromEntry, TiptapDiaryEditor } from "./editor/TiptapDiaryEditor.jsx";
+import { moods } from "../constants/diaryOptions.js";
+import { TiptapDiaryEditor } from "./editor/TiptapDiaryEditor.jsx";
+import { getEditorHtmlFromEntry } from "../utils/editorContent.js";
 
 export function DiaryEditor({ entry, onChangeEntry, onTogglePrivacy }) {
   function handleEditorChange(nextContent) {
@@ -59,11 +60,7 @@ export function DiaryEditor({ entry, onChangeEntry, onTogglePrivacy }) {
           <PenLine size={18} />
           일기 내용
         </span>
-        <TiptapDiaryEditor
-          key={entry.id}
-          initialContent={getEditorHtmlFromEntry(entry)}
-          onChange={handleEditorChange}
-        />
+        <TiptapDiaryEditor key={entry.id} initialContent={getEditorHtmlFromEntry(entry)} onChange={handleEditorChange} />
       </section>
     </main>
   );
