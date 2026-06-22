@@ -39,13 +39,18 @@ export function DiaryEditor({ entry, onChangeEntry, onTogglePrivacy }) {
         <label className="meta-control">
           <Smile size={18} />
           <span>기분</span>
-          <select value={entry.mood} onChange={(event) => onChangeEntry({ mood: event.target.value })}>
+          <input
+            list="mood-options"
+            value={entry.mood}
+            onChange={(event) => onChangeEntry({ mood: event.target.value })}
+            aria-label="기분"
+            placeholder="오늘의 기분"
+          />
+          <datalist id="mood-options">
             {moods.map((mood) => (
-              <option key={mood} value={mood}>
-                {mood}
-              </option>
+              <option key={mood} value={mood} />
             ))}
-          </select>
+          </datalist>
         </label>
       </div>
 
