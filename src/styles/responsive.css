@@ -33,6 +33,14 @@
     grid-template-columns: 44px minmax(0, 1fr) auto;
   }
 
+  .header-actions {
+    justify-content: end;
+  }
+
+  .auth-user-copy {
+    display: none;
+  }
+
   .brand-mark {
     height: 44px;
     width: 44px;

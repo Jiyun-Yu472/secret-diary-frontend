@@ -63,3 +63,82 @@
   outline: 0;
   width: 100%;
 }
+
+.header-actions,
+.auth-user-menu {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.auth-login-button {
+  white-space: nowrap;
+}
+
+.auth-loading {
+  background: #e6eeec;
+  border-radius: 8px;
+  height: 44px;
+  width: 94px;
+}
+
+.auth-user-menu {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 5px 6px 5px 10px;
+}
+
+.auth-user-avatar {
+  align-items: center;
+  background: #edf6f5;
+  border-radius: 999px;
+  color: var(--teal-dark);
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  width: 30px;
+}
+
+.auth-user-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 84px;
+}
+
+.auth-user-copy strong,
+.auth-user-copy small {
+  max-width: 128px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-user-copy strong {
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+.auth-user-copy small {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.icon-button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  display: inline-flex;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.icon-button:hover {
+  background: #edf2f1;
+  color: var(--teal-dark);
+}

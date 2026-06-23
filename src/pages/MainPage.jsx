@@ -3,16 +3,23 @@ import { useNavigate } from "react-router-dom";
 import { MainPageHeader } from "../components/header/MainPageHeader.jsx";
 import { PublicDiaryList } from "../components/main/PublicDiaryList.jsx";
 import { ROUTES } from "../constants/routes.js";
+import { useAuth } from "../context/AuthContext.jsx";
 import { useDiary } from "../context/DiaryContext.jsx";
 import { usePublicEntries } from "../hooks/usePublicEntries.js";
 
 export function MainPage() {
   const navigate = useNavigate();
+  const { authenticated, login } = useAuth();
   const { entries, createEntry } = useDiary();
   const [query, setQuery] = useState("");
   const publicEntries = usePublicEntries(entries, query);
 
   function handleCreateEntry() {
+    if (!authenticated) {
+      login(`${window.location.origin}${ROUTES.write}`);
+      return;
+    }
+
     const nextEntry = createEntry();
     navigate(ROUTES.write, { state: { selectedId: nextEntry.id } });
   }

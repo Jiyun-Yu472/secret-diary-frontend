@@ -88,3 +88,47 @@ button {
   padding: 0 18px;
   white-space: nowrap;
 }
+
+.auth-page {
+  align-items: center;
+  display: grid;
+  justify-content: center;
+}
+
+.auth-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  display: grid;
+  gap: 14px;
+  max-width: 460px;
+  padding: 30px;
+  text-align: center;
+}
+
+.auth-panel svg {
+  color: var(--teal-dark);
+  justify-self: center;
+}
+
+.auth-panel h1 {
+  font-size: 1.45rem;
+  margin: 0;
+}
+
+.auth-panel p,
+.auth-panel small {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.auth-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 4px;
+}
